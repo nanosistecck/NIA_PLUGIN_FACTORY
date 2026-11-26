@@ -1,2 +1,0 @@
-[console_scripts]
-nia-plugin-factory = app.main:main

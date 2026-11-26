@@ -17,4 +17,5 @@ __pycache__/
 **/EVENTS.jsonl
 **/private/
 **/versions/
+/nia_plugin_factory.egg-info/
 

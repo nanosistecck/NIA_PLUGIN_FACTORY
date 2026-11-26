@@ -1,6 +1,0 @@
-PyQt6>=6.6
-pydantic>=2.6
-
-[test]
-pytest>=8
-pytest-qt>=4
