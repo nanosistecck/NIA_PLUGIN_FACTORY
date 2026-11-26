@@ -53,3 +53,10 @@
 - Validados upstream local/staging, dependências, impacto de contrato com reparo, importação
   pela UI, pausa/reordenação da fila e argv sem shell.
 - Suíte: **208 passed** (venv e global).
+
+## 2026-11-26T04:15:00Z — atalhos Windows
+
+- Criados `INSTALAR.bat` (executa `scripts/setup.ps1`) e `INICIAR.bat` (executa `scripts/run.ps1`,
+  repassa argumentos) na raiz da Factory, com CRLF e `chcp 65001`.
+- Testes reais: `INSTALAR.bat` exit 0 (instalação idempotente) e `INICIAR.bat --diagnose` exit 0.
+- `README.md` e `docs/USAGE.md` atualizados com os atalhos.

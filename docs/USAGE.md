@@ -11,6 +11,13 @@ Python 3.15.2, Git 2.56.0, uv 0.13.9, OpenCode v2.3.2, PyQt6 6.12, Pydantic 2.14
 
 ## Instalação e execução (Windows PowerShell)
 
+**Atalhos prontos (duplo clique no Explorador):**
+
+- `INSTALAR.bat` — prepara o ambiente; idempotente; mostra o resultado e espera uma tecla.
+- `INICIAR.bat` — abre a interface PyQt6. Aceita argumentos, ex.: `INICIAR.bat --theme light`.
+
+Equivalentes em PowerShell:
+
 ```powershell
 cd "C:\Users\Administrator\Documents\PROJETOS-DEV\JARVIS\NIA\NIA_PLUGIN_FACTORY"
 .\scripts\setup.ps1      # cria .venv, instala apenas deps declaradas (idempotente)

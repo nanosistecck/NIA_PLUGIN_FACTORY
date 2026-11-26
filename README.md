@@ -9,6 +9,8 @@ A Factory funciona com a NIA fechada e **nunca modifica o motor da NIA**.
 
 ## Início rápido
 
+**Atalhos:** dê duplo clique em `INSTALAR.bat` (prepara o ambiente) e depois em `INICIAR.bat` (abre a interface).
+
 ```powershell
 cd "C:\Users\Administrator\Documents\PROJETOS-DEV\JARVIS\NIA\NIA_PLUGIN_FACTORY"
 .\scripts\setup.ps1
