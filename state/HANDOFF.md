@@ -25,6 +25,12 @@ Baseline da NIA pai: `29ed677dfe97d968a39fa0371e4cda3d0f2c8498` (somente leitura
 - `ui/`: temas, widgets, janela principal e 13 páginas.
 - `scripts/`: setup/run/diagnose/test (PowerShell). `docs/`: uso, segurança, desempenho, APIs.
 
+## Aviso de remote
+
+`git remote -v` mostra `origin -> https://github.com/nanosistecck/NIA_PLUGIN_FACTORY.git`,
+configurado externamente entre sessões (não por esta execução). Nenhum `push`, `fetch` ou
+publicação foi executado. `main` está `ahead 1` de `origin/main`. Decisão humana necessária.
+
 ## Limitações para o próximo agente
 
 1. Não automatizar teclado/TUI (bloqueio [B] 12); abrir OpenCode via `QProcess`/argv oficial.

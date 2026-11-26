@@ -11,6 +11,10 @@ Registro de limitações reais encontradas. Nenhuma é escondida.
 - 2026-11-26 — Unidade A2: `rollback` local restaura staging/estado do plugin, mas não reconstrói automaticamente o banco; sem aprovação para produção.
 - 2026-11-26 — Unidade D: sem `psutil`, métricas de CPU/RAM retornam `None` com motivo explícito; nenhum número é estimado.
 - 2026-11-26 — Unidade D: aprovação de produção/publicação é registrada em memória + `audit_log`, mas o fluxo de produção em si não foi implementado (fora de escopo até autorização).
+- 2026-11-26 — Foi detectado um remote `origin` configurado externamente
+  (`https://github.com/nanosistecck/NIA_PLUGIN_FACTORY.git`) entre sessões; **não foi criado
+  por esta execução e nenhum push/fetch/publicação foi realizado**. `main` está à frente de
+  `origin/main`. Requer decisão humana: manter, remover ou sincronizar.
 - 2026-11-26 — Corrigido: reaplicar stylesheet com widgets obsoletos causava access violation
   em sessões longas de teste. `closeEvent` libera páginas e `aplicar` evita reaplicar a mesma
   folha; suíte passa com PyQt6 6.12.0 e 6.12.1. Nenhuma versão precisa ser fixada.
