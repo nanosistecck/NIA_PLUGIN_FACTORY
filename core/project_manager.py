@@ -21,7 +21,7 @@ from services.checkpoints import FileLock
 
 __all__ = ["ProjectManager"]
 
-_MODOS = frozenset({"integral", "incremental"})
+_MODOS = frozenset({"integral", "seletivo", "analise"})
 _CONFIRMACAO = "EXCLUIR"
 
 
@@ -85,8 +85,10 @@ class ProjectManager:
             modelo = Project(id=identificador, name=nome.strip(),
                              repository=origem.strip(), revision=revisao.strip(),
                              status="pending", schema_version=1)
+            dados = modelo.model_dump()
+            dados["modo"] = modo
             try:
-                self.db.insert("projects", modelo.model_dump())
+                self.db.insert("projects", dados)
                 break
             except sqlite3.IntegrityError:
                 base = identificador

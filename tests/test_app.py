@@ -28,7 +28,7 @@ def test_settings_prepara_diretorios(tmp_root):
 def test_banco_e_migrado(tmp_root):
     s = Settings(tmp_root)
     banco = s.banco()
-    assert banco.user_version == 1
+    assert banco.user_version == 2
     assert banco.get("projects", "ausente") is None
     banco.close()
 

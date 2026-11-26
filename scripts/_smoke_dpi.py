@@ -22,8 +22,13 @@ def main() -> None:
     ctx = FactoryContext(Settings(RAIZ))
     janela = MainWindow(ctx)
     janela.show()
+    tamanho = os.environ.get("SMOKE_SIZE", "")
+    if "x" in tamanho:
+        largura, altura = (int(parte) for parte in tamanho.split("x", 1))
+        janela.resize(largura, altura)
     app.processEvents()
-    destino = RAIZ / "screenshots" / f"dpi_{fator}.png"
+    nome = os.environ.get("SMOKE_NAME") or f"dpi_{fator}"
+    destino = RAIZ / "screenshots" / f"{nome}.png"
     janela.grab().save(str(destino))
     print(destino.name, destino.stat().st_size)
     janela.close()

@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS projects (
     repository TEXT NOT NULL,
     revision TEXT NOT NULL,
     status TEXT NOT NULL DEFAULT 'pending',
+    modo TEXT NOT NULL DEFAULT 'integral',
     schema_version INTEGER NOT NULL DEFAULT 1,
     created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
     updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
@@ -195,11 +196,16 @@ class Database:
         """Aplica o esquema de forma idempotente e registra a versão."""
         with self._conn:
             self._conn.executescript(_SCHEMA)
+            colunas = {linha["name"] for linha in
+                       self._conn.execute("PRAGMA table_info(projects)").fetchall()}
+            if "modo" not in colunas:
+                self._conn.execute(
+                    "ALTER TABLE projects ADD COLUMN modo TEXT NOT NULL DEFAULT 'integral'")
             self._conn.execute(
-                "INSERT OR IGNORE INTO schema_meta(chave, valor) VALUES (?, ?)",
-                ("schema", "1"),
+                "INSERT OR REPLACE INTO schema_meta(chave, valor) VALUES (?, ?)",
+                ("schema", "2"),
             )
-            self._conn.execute("PRAGMA user_version = 1")
+            self._conn.execute("PRAGMA user_version = 2")
 
     @contextmanager
     def transaction(self) -> Iterator[sqlite3.Connection]:

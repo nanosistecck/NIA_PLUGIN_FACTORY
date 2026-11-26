@@ -26,7 +26,7 @@ real do ambiente ou por exigência de aprovação. Nenhum item é marcado [OK] s
 - [OK] 20 Backup + staging + smoke test + rollback (`test_services.py`, `test_core_lifecycle.py`); produção continua bloqueada.
 - [P] 21 SemVer/provenance/hash testados; publicação corretamente bloqueada sem aprovação, portanto não exercitada.
 - [OK] 22 Contraste e foco visível inspecionados em capturas; escalas 125%, 150% e 200% capturadas (`screenshots/dpi_*.png`), sem recorte observado a 200%.
-- [P] 23 Layout verificado em 960x600, 1280x720 (teste) e 1440x900; 1920x1080 não capturado.
+- [OK] 23 Layout verificado em 960x600, 1280x720, 1440x900 e 1920x1080 (`screenshots/factory_1920x1080.png`), sem recorte.
 - [P] 24 Fluxo de criação/erro/vazio/cancelamento implementado; teste de UI com ctx falso cobre estados, não fluxo real de importação.
 - [P] 25 Ações refletem capacidade detectada e estado do processo (status bar, botões desabilitados); OpenCode real não iniciado.
 - [P] 26 Botões bloqueados quando requisitos faltam (`test_ui.py`); validação adicional em `test_controller.py`.
@@ -35,11 +35,11 @@ real do ambiente ou por exigência de aprovação. Nenhum item é marcado [OK] s
 - [P] 29 Detecção de upstream e preparação em staging testadas com adaptadores; fetch periódico real não executado.
 - [P] 30 Matriz e enfileiramento de reparo testados; falha real mantendo versão ativa não exercitada em ambiente de produção.
 - [P] 31 Medido com psutil em offscreen: startup 0.401s, RSS 82.31MB, CPU repouso 0.0% (dentro das metas). Falta repetir em GUI visível e com workers ativos.
-- [P] 32 Suíte completa executada (`197 passed`) e fluxo com projeto/job reais verificado por captura; homologação com plugin `.niateck` real e SDK em produção não realizada.
+- [P] 32 Suíte completa (`202 passed`) e fluxo ponta a ponta com fixture `.niateck` validado pelo SDK real e instalado experimentalmente sem tocar a NIA (`test_e2e_fixture.py`); homologação com plugin real em produção não realizada.
 
 ## Resultado consolidado
 
-- Suíte: `scripts/test.ps1` no venv → **197 passed, exit 0** (PyQt6 6.12.1); mesma suíte com Python global/PyQt6 6.12.0 → **197 passed**.
+- Suíte: `scripts/test.ps1` no venv → **202 passed, exit 0** (PyQt6 6.12.1); mesma suíte com Python global/PyQt6 6.12.0 → **202 passed**.
 - Diagnóstico: `scripts/diagnose.ps1` → exit 0, NIA detectada, fingerprint estável.
 - Interface: capturas em `screenshots/` (dark/light, 1440x900/960x600) e `verify_controller.png` com dados reais de projeto/job.
 - **Não homologada**: restam itens [P] e o bloqueio [B] 12. Não há falsa conclusão.

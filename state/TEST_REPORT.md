@@ -90,6 +90,21 @@ Falha real encontrada e corrigida na suíte do venv: access violation ao reaplic
 stylesheet com widgets obsoletos. Corrigido em `ui/themes.py` (cache da folha) e
 `ui/main_window.py` (`deleteLater` das páginas no `closeEvent`), verificado nas duas versões.
 
+## Migração v2 e fluxo real (2026-11-26T03:05:00Z)
+
+```
+test_projeto_persiste_modo / test_migracao_v2 / test_migrate_is_idempotent -> 3 passed
+test_validar_e_exportar_build_com_artefato -> 1 passed (artefato real + hash confere)
+test_e2e_fixture -> 1 passed (build validada por Factory e SDK real; install experimental; NIA inalterada)
+test_verificar_integridade_aceita_esquema_v1_e_v2 -> 1 passed
+scripts/test.ps1 (venv, PyQt6 6.12.1) -> 202 passed, exit 0
+python -m pytest -o addopts='' -q (global, 6.12.0) -> 202 passed
+screenshots/factory_1920x1080.png -> 55220 bytes
+```
+
+Correções: `services/recovery.py` aceita user_version 1 e 2; `MainWindow.closeEvent` força
+`sendPostedEvents(DeferredDelete)` para estabilizar troca de tema em sessões longas.
+
 ## Fase 02 e seguintes
 
 (registrar aqui; sempre com comando, saída sanitizada e código de retorno)

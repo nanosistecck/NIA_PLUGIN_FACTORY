@@ -551,13 +551,25 @@ def test_smoke_test_com_runner_redata_saida(ctx, build_valida):
 # services.recovery — Recovery
 # --------------------------------------------------------------------------
 
+def test_verificar_integridade_aceita_esquema_v1_e_v2(ctx):
+    from services.recovery import Recovery
+
+    settings, db = ctx
+    db.execute("PRAGMA user_version = 1")
+    assert Recovery(db, settings).verificar_integridade()["ok"] is True
+    db.execute("PRAGMA user_version = 2")
+    assert Recovery(db, settings).verificar_integridade()["ok"] is True
+    db.execute("PRAGMA user_version = 99")
+    assert Recovery(db, settings).verificar_integridade()["ok"] is False
+
+
 def test_verificar_integridade_detecta_banco_sao_e_corrompido(ctx, tmp_root):
     from services.recovery import Recovery
 
     settings, db = ctx
     sao = Recovery(db, settings).verificar_integridade()
     assert sao["ok"] is True
-    assert sao["user_version"] == 1
+    assert sao["user_version"] == 2
     assert sao["problemas"] == []
 
     quebrado = tmp_root / "quebrado.sqlite"

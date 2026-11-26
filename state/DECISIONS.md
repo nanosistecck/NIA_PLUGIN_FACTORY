@@ -45,6 +45,17 @@ Formato: `Ruling: <decisão> — <motivo> — <custo se errado>`.
 - Ruling: registrar medições de desempenho offscreen com método explícito; não homologar
   desempenho em GUI visível sem nova execução — custo: meta marcada como parcial.
 
+## 2026-11-26T03:00:00Z — migração e fluxo real
+
+- Ruling: migração v2 do SQLite adicionando `projects.modo` com default `integral`, aceitando
+  bancos v1, e alinhando os valores do domínio aos da UI (`integral`, `seletivo`, `analise`) —
+  custo: `Recovery` passou a aceitar user_version 1 e 2.
+- Ruling: validação e exportação de build passaram a usar o artefato real em `builds/` e
+  `QFileDialog` com verificação de hash, em vez de mensagem informativa — custo: nenhum.
+- Ruling: homologação com fixture real executada somente em staging/experimental, com
+  comparação do fingerprint da NIA antes/depois, sem instalação em produção — custo:
+  continua não sendo homologação de plugin real.
+
 ## Próximas decisões
 
 Registrar aqui toda decisão técnica tomada durante as fases 02–32.

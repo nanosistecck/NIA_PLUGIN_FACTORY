@@ -211,8 +211,10 @@ class MainWindow(QMainWindow):
         self._config.sync()
         # Libera páginas lazy antes que o QApplication reaplique stylesheets.
         for pagina in getattr(self, "_paginas", {}).values():
+            pagina.setParent(None)
             pagina.deleteLater()
         self._paginas.clear()
+        QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
         super().closeEvent(evento)
 
     # ------------------------------------------------------------------

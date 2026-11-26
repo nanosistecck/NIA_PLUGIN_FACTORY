@@ -2,10 +2,9 @@
 
 Registro de limitações reais encontradas. Nenhuma é escondida.
 
-- 2026-11-26 — Unidade A1: `ProjectManager.criar(modo=...)` valida o modo, mas não o persiste
-  porque a tabela `projects` não possui coluna `modo` (a fundação não foi alterada pela unidade).
-  Impacto: o modo integral/seletivo/análise não sobrevive a reinício. Correção planejada:
-  migração v2 adicionando coluna com default `integral`. Não bloqueia as demais unidades.
+- 2026-11-26 — **Corrigido**: modo do projeto agora persistido (migração v2) e os valores
+  alinhados à UI (`integral`, `seletivo`, `analise`). Antes, `seletivo`/`analise` eram rejeitados
+  pelo domínio, embora oferecidos na tela. Ver `test_projeto_persiste_modo`.
 - 2026-11-26 — Ambiente: `pytest-qt` e Codex CLI ausentes; testes de UI usam
   `QT_QPA_PLATFORM=offscreen` e integração de terminal é somente OpenCode.
 - 2026-11-26 — Unidade A2: `verificar_upstream` espera adaptador com `fetch(url)` retornando `{"revisao", "alteracoes"}`; integração com o `GitAdapter` real pode exigir clone prévio. Ajuste de integração pendente na fase 29.

@@ -140,7 +140,7 @@ def test_migrate_is_idempotent(tmp_root):
     db = Database(tmp_root / "f.sqlite")
     db.migrate()
     db.migrate()
-    assert db.user_version == 1
+    assert db.user_version == 2
 
 
 # ---------- checkpoints ----------
@@ -150,6 +150,18 @@ def test_atomic_write_json_survives_reader(tmp_root):
     atomic_write_json(destino, {"phase": 2, "status": "passed"})
     assert json.loads(destino.read_text(encoding="utf-8"))["phase"] == 2
     assert not list(tmp_root.glob("*.tmp"))
+
+
+def test_migracao_v2_adiciona_modo_a_banco_v1(tmp_root):
+    db = Database(tmp_root / "v1.sqlite")
+    db.migrate()
+    db.execute("PRAGMA user_version = 1")
+    db.execute("ALTER TABLE projects DROP COLUMN modo")
+    assert "modo" not in {c["name"] for c in db.query("PRAGMA table_info(projects)")}
+    db.migrate()
+    colunas = {c["name"] for c in db.query("PRAGMA table_info(projects)")}
+    assert "modo" in colunas
+    assert db.user_version == 2
 
 
 def test_file_lock_is_exclusive_and_releases(tmp_root):

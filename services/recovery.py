@@ -133,7 +133,7 @@ class Recovery:
             versao = self.db.user_version
         except sqlite3.DatabaseError:
             versao = -1
-        if versao != 1:
+        if versao not in (1, 2):
             problemas.append("versão de esquema inesperada: " + str(versao))
         return {
             "ok": not problemas,

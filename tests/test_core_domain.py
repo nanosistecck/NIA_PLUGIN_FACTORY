@@ -198,6 +198,12 @@ def test_criar_projeto_rejeita_campos_vazios_e_modo_desconhecido(projetos: Proje
             projetos.criar(**kwargs)
 
 
+def test_projeto_persiste_modo(projetos: ProjectManager, db: Database, settings: Settings):
+    projeto = projetos.criar("Demo", "local", "abc123", modo="seletivo")
+    assert db.get("projects", projeto["id"])["modo"] == "seletivo"
+    assert ProjectManager(db, settings).obter(projeto["id"])["modo"] == "seletivo"
+
+
 def test_listar_filtra_por_status(projetos: ProjectManager):
     ativo = projetos.criar("Ativo", "repo", "a")
     arquivado = projetos.criar("Arquivado", "repo", "a")

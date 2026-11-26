@@ -15,7 +15,7 @@ from threading import Thread
 
 from PyQt6.QtCore import QObject, pyqtSignal
 from PyQt6.QtGui import QGuiApplication
-from PyQt6.QtWidgets import QApplication, QMessageBox
+from PyQt6.QtWidgets import QApplication, QFileDialog, QMessageBox
 
 from core.security import redact
 
@@ -413,11 +413,19 @@ class FactoryController(QObject):
         if not self._build_existe(build_id):
             self.janela.statusBar().showMessage(f"Build {build_id} inexistente")
             return
-        self._executar(
-            lambda: self.ctx.db.get("builds", build_id),
-            lambda build: self.janela.statusBar().showMessage(
-                f"Build {build.get('id')} registrada: {build.get('status')}"),
-        )
+        artefato = self.ctx.settings.builds_dir / f"{build_id}.niateck"
+
+        def executar() -> dict:
+            return self.ctx.builds.validar(artefato)
+
+        def entregar(relatorio: dict) -> None:
+            if relatorio.get("ok"):
+                self.janela.statusBar().showMessage(f"Build {build_id} válida")
+            else:
+                self.janela.statusBar().showMessage(
+                    "Build inválida: " + "; ".join(relatorio.get("motivos") or []))
+
+        self._executar(executar, entregar)
 
     def _instalar_build(self, build_id: str) -> None:
         if not self._build_existe(build_id):
@@ -444,8 +452,19 @@ class FactoryController(QObject):
         if not self._build_existe(build_id):
             self.janela.statusBar().showMessage(f"Build {build_id} inexistente")
             return
-        self.janela.statusBar().showMessage(
-            f"Exportação da build {build_id} requer destino; use o comando de build.")
+        destino, _filtro = QFileDialog.getSaveFileName(
+            self.janela, "Exportar build", f"{build_id}.niateck",
+            "Pacotes NIA (*.niateck)")
+        if not destino:
+            return
+
+        def executar():
+            return self.ctx.builds.exportar(build_id, destino)
+
+        def concluido(caminho) -> None:
+            self.janela.statusBar().showMessage(f"Build exportada: {caminho}")
+
+        self._executar(executar, concluido)
 
     def _publicar_bloqueado(self, build_id: str) -> None:
         self.janela.statusBar().showMessage(

@@ -33,3 +33,16 @@
 - `ACCEPTANCE.md` reescrito com status [OK]/[P]/[B] e evidências.
 - Capturas adicionadas: `screenshots/verify_integration_{dark,light}.png` e `verify_controller.png`.
 - Testes: 47 (A1) + 22 (A2) + 26 (B) + 27 (D) + 27 (C) + 3 (controller) + 19 + 6 = 177 passed.
+
+## 2026-11-26T03:05:00Z — continuação final
+
+- `services/database.py`: migração v2 com `projects.modo`.
+- `core/project_manager.py`: persiste modo; valores alinhados à UI (`integral`, `seletivo`, `analise`).
+- `services/recovery.py`: aceita esquema v1 e v2.
+- `app/controller.py`: validação e exportação de builds com artefato real, `QFileDialog` e hash.
+- `ui/main_window.py`: limpeza reforçada de widgets no `closeEvent` (estabilidade Qt).
+- Novos testes: `test_parity.py`, `test_templates_capabilities.py`, `test_ui_extra.py`,
+  `test_local_repository.py`, `test_e2e_fixture.py`, `test_controller.py` estendido.
+- Scripts de verificação: `_smoke_dpi.py`, `_smoke_theme.py`, `measure_performance.py`.
+- Capturas: `screenshots/dpi_*.png`, `factory_1920x1080.png`.
+- Suíte final: **202 passed** (venv e global).

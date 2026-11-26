@@ -129,6 +129,33 @@ def test_iniciar_job_respeita_selecao(tmp_root, app_qt):
     ctx.desligamento.executar()
 
 
+def test_validar_e_exportar_build_com_artefato(tmp_root, app_qt, monkeypatch):
+    import app.controller as modulo
+
+    ctx = FactoryContext(Settings(tmp_root))
+    projeto = ctx.projetos.criar("Plugin", "local", "abc123")
+    build = ctx.builds.construir(
+        projeto["id"], "1.0.0", "MIT", "adaptador.py",
+        {"adaptador.py": b"def executar(): return 1\n"})
+    janela = MainWindow(ctx)
+    controlador = FactoryController(ctx, janela)
+
+    controlador._validar_build(build["id"])
+    _processar()
+    assert "válid" in janela.statusBar().currentMessage().lower()
+
+    destino = tmp_root / "exportado.niateck"
+    monkeypatch.setattr(
+        modulo.QFileDialog, "getSaveFileName",
+        lambda *_a, **_k: (str(destino), ""))
+    controlador._exportar_build(build["id"])
+    _processar()
+    assert destino.is_file()
+    assert ctx.builds.hash(destino) == build["sha256"]
+    janela.close()
+    ctx.desligamento.executar()
+
+
 def test_acoes_de_builds_e_catalogo_conectadas(tmp_root, app_qt):
     ctx = FactoryContext(Settings(tmp_root))
     janela = MainWindow(ctx)
