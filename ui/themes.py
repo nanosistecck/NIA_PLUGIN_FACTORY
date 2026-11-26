@@ -285,8 +285,14 @@ def qss(tema: str = "dark") -> str:
 
 
 def aplicar(app: Any, tema: str = "dark") -> str:
-    """Aplica o tema ao QApplication e devolve a folha aplicada."""
+    """Aplica o tema ao QApplication e devolve a folha aplicada.
+
+    Reaplicar a mesma folha é evitado: em alguns builds do Qt isso invalida
+    ponteiros de widgets já destruídos durante uma sessão longa de testes.
+    """
     folha = qss(tema)
     if app is not None and hasattr(app, "setStyleSheet"):
-        app.setStyleSheet(folha)
+        if getattr(app, "_nia_folha_atual", None) != folha:
+            app.setStyleSheet(folha)
+            app._nia_folha_atual = folha
     return folha

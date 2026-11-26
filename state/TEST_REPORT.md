@@ -70,6 +70,26 @@ python -m pytest -o addopts='' -q --tb=no -> 182 passed in 53.93s
 Achados da revisão (todos com evidência em arquivo:linha) foram corrigidos; nenhum foi
 escondido. Ver `state/DECISIONS.md` e `state/KNOWN_ISSUES.md`.
 
+## Continuação (2026-11-26T02:35:00Z)
+
+```
+python -m pytest -o addopts='' -q --tb=no                  -> 197 passed (global, PyQt6 6.12.0)
+scripts/setup.ps1 (run1/run2)                             -> exit 0 / exit 0 (Python 3.15.2)
+scripts/test.ps1 no venv (PyQt6 6.12.0)                   -> 197 passed, exit 0
+scripts/test.ps1 no venv (PyQt6 6.12.1)                   -> 197 passed, exit 0
+python scripts/measure_performance.py                     -> startup 0.401s, RSS 82.31MB, CPU 0.0%
+opencode session list --help / listar_sessoes() real       -> flags confirmadas; [] sessões
+test_parity.py (validador Factory vs core/niateck.py real) -> 7 passed
+test_templates_capabilities.py                             -> 4 passed
+test_ui_extra.py                                           -> 3 passed
+test_local_repository.py                                   -> 1 passed (git local real)
+DPI offscreen 1.25/1.5/2.0                                -> screenshots/dpi_*.png geradas
+```
+
+Falha real encontrada e corrigida na suíte do venv: access violation ao reaplicar
+stylesheet com widgets obsoletos. Corrigido em `ui/themes.py` (cache da folha) e
+`ui/main_window.py` (`deleteLater` das páginas no `closeEvent`), verificado nas duas versões.
+
 ## Fase 02 e seguintes
 
 (registrar aqui; sempre com comando, saída sanitizada e código de retorno)

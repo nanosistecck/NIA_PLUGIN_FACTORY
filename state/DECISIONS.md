@@ -34,6 +34,17 @@ Formato: `Ruling: <decisão> — <motivo> — <custo se errado>`.
 - Ruling: propagar IDs reais de jobs na tabela da fila para cancelar/pausar/reordenar/iniciar
   o job selecionado — custo: um campo paralelo `ids` na página, sem alterar colunas visíveis.
 
+## 2026-11-26T02:30:00Z — continuação
+
+- Ruling: corrigir a causa raiz do crash de stylesheet em vez de fixar a versão do Qt:
+  `MainWindow.closeEvent` agora agenda `deleteLater()` das páginas e `themes.aplicar`
+  não reaplica a mesma folha — custo: nenhum; verificado com PyQt6 6.12.0 **e** 6.12.1
+  (`scripts/test.ps1` → 197 passed em ambos). Pin temporário foi revertido.
+- Ruling: corrigir `scripts/setup.ps1` para checar `$LASTEXITCODE` e instalar deps via `uv pip`,
+  porque o script anterior reportava sucesso com venv sem `pip` — custo: nenhum.
+- Ruling: registrar medições de desempenho offscreen com método explícito; não homologar
+  desempenho em GUI visível sem nova execução — custo: meta marcada como parcial.
+
 ## Próximas decisões
 
 Registrar aqui toda decisão técnica tomada durante as fases 02–32.

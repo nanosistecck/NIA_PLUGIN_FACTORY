@@ -209,6 +209,10 @@ class MainWindow(QMainWindow):
     def closeEvent(self, evento: QCloseEvent) -> None:
         self._config.setValue("geometry", self.saveGeometry())
         self._config.sync()
+        # Libera páginas lazy antes que o QApplication reaplique stylesheets.
+        for pagina in getattr(self, "_paginas", {}).values():
+            pagina.deleteLater()
+        self._paginas.clear()
         super().closeEvent(evento)
 
     # ------------------------------------------------------------------

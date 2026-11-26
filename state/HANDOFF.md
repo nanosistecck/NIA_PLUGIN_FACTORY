@@ -8,7 +8,7 @@ Baseline da NIA pai: `29ed677dfe97d968a39fa0371e4cda3d0f2c8498` (somente leitura
 
 ## Evidência
 
-- `python -m pytest -o addopts='' -q --tb=no` → **182 passed** (após revisão final).
+- `scripts/test.ps1` no venv → **197 passed, exit 0** (PyQt6 6.12.0 e 6.12.1).
 - `python app/main.py --diagnose` → exit 0; NIA detectada; fingerprint `9eba9fa6…a090`.
 - `powershell -File scripts/diagnose.ps1` → exit 0.
 - Smoke offscreen com projeto/job reais → KPI `1`, 1 linha, `screenshots/verify_controller.png`.
