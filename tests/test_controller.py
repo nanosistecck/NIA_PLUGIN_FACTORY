@@ -72,3 +72,76 @@ def test_validacao_rejeita_url_com_credencial(tmp_root, app_qt):
     assert pagina.resultado[0] is False
     janela.close()
     ctx.desligamento.executar()
+
+
+def test_abrir_opencode_nao_bloqueia_nem_lanca(tmp_root, app_qt, monkeypatch):
+    ctx = FactoryContext(Settings(tmp_root))
+    janela = MainWindow(ctx)
+    controlador = FactoryController(ctx, janela)
+
+    def quebrar(*_args, **_kwargs):
+        raise RuntimeError("opencode ausente")
+
+    monkeypatch.setattr(ctx.opencode, "argv", quebrar)
+    controlador.abrir_opencode()  # não pode lançar na thread da GUI
+    _processar()
+    assert "opencode ausente" in janela.statusBar().currentMessage()
+    janela.close()
+    ctx.desligamento.executar()
+
+
+def test_cancelar_job_uso_id_da_linha(tmp_root, app_qt, monkeypatch):
+    import app.controller as modulo
+
+    ctx = FactoryContext(Settings(tmp_root))
+    projeto = ctx.projetos.criar("Fila", "local", "abc123")
+    primeiro = ctx.fila.enfileirar(projeto["id"], 1, priority=1)
+    segundo = ctx.fila.enfileirar(projeto["id"], 2, priority=9)
+    janela = MainWindow(ctx)
+    controlador = FactoryController(ctx, janela)
+    janela.ir_para("queue")
+    _processar()
+    pagina = janela.pagina("queue")
+    assert set(pagina._ids) == {primeiro["id"], segundo["id"]}
+
+    monkeypatch.setattr(
+        modulo.QMessageBox, "question",
+        lambda *_a, **_k: modulo.QMessageBox.StandardButton.Yes)
+    controlador._cancelar_job(pagina._ids[0])
+    _processar()
+    assert ctx.fila.obter(pagina._ids[0])["status"] == "cancelado"
+    janela.close()
+    ctx.desligamento.executar()
+
+
+def test_iniciar_job_respeita_selecao(tmp_root, app_qt):
+    ctx = FactoryContext(Settings(tmp_root))
+    projeto = ctx.projetos.criar("Fila", "local", "abc123")
+    baixa = ctx.fila.enfileirar(projeto["id"], 1, priority=1)
+    alta = ctx.fila.enfileirar(projeto["id"], 2, priority=9)
+    janela = MainWindow(ctx)
+    controlador = FactoryController(ctx, janela)
+    controlador._iniciar_job(baixa["id"])
+    _processar()
+    assert ctx.fila.obter(baixa["id"])["status"] == "running"
+    assert ctx.fila.obter(alta["id"])["status"] == "pending"
+    janela.close()
+    ctx.desligamento.executar()
+
+
+def test_acoes_de_builds_e_catalogo_conectadas(tmp_root, app_qt):
+    ctx = FactoryContext(Settings(tmp_root))
+    janela = MainWindow(ctx)
+    controlador = FactoryController(ctx, janela)
+    janela.ir_para("builds")
+    _processar()
+    janela.pagina("builds").instalar_solicitado.emit("build_inexistente")
+    _processar()
+    assert "inexistente" in janela.statusBar().currentMessage()
+    janela.ir_para("catalog")
+    _processar()
+    janela.pagina("catalog").instalar_solicitado.emit("build_inexistente")
+    _processar()
+    assert "inexistente" in janela.statusBar().currentMessage()
+    janela.close()
+    ctx.desligamento.executar()

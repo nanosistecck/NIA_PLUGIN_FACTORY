@@ -3,7 +3,7 @@
   "phase": 32,
   "unit": "integration_and_verification",
   "status": "partial",
-  "revision": "0e55f8e59ee59f5b5cf1b1f6a79619d8181be831",
+  "revision": "0c5b8d8511a04c4d3925173a61b2666a1dec6be5",
   "files": [
     "app/controller.py",
     "app/main.py",
@@ -17,7 +17,7 @@
     "screenshots/verify_integration_light.png"
   ],
   "evidence": [
-    "python -m pytest -q -> 177 passed",
+    "python -m pytest -o addopts='' -q --tb=no -> 182 passed (apos revisao final)",
     "python app/main.py --diagnose -> exit 0; NIA detectada, fingerprint 9eba9fa6...a090",
     "scripts/diagnose.ps1 -> exit 0",
     "smoke offscreen com projeto/job reais -> KPI 1, 1 linha na tabela, captura verify_controller.png",

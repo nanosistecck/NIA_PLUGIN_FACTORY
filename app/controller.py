@@ -130,6 +130,27 @@ class FactoryController(QObject):
         elif chave == "queue":
             pagina.iniciar_solicitado.connect(self._iniciar_job)
             pagina.cancelar_solicitado.connect(self._cancelar_job)
+            pagina.pausa_solicitada.connect(self._pausar_job)
+            pagina.reordenar_solicitado.connect(self._reordenar_jobs)
+        elif chave == "builds":
+            pagina.validar_solicitado.connect(self._validar_build)
+            pagina.instalar_solicitado.connect(self._instalar_build)
+            pagina.exportar_solicitado.connect(self._exportar_build)
+            pagina.publicar_solicitado.connect(self._publicar_bloqueado)
+            pagina.restaurar_solicitado.connect(self._restaurar_versao)
+        elif chave == "catalog":
+            pagina.instalar_solicitado.connect(self._instalar_build)
+            pagina.exportar_solicitado.connect(self._exportar_build)
+        elif chave == "projects":
+            pagina.desenvolver_solicitado.connect(
+                lambda _id: janela.ir_para("opencode"))
+            pagina.continuar_solicitado.connect(
+                lambda _id: janela.ir_para("opencode"))
+            pagina.testar_solicitado.connect(
+                lambda _id: janela.statusBar().showMessage(
+                    "Execute a suíte com: .\\scripts\\test.ps1"))
+            pagina.gerar_solicitado.connect(self._enfileirar_build)
+            pagina.instalar_solicitado.connect(self._instalar_ultimo_build)
         elif chave == "updates":
             pagina.consultar_solicitado.connect(pagina.recarregar)
         elif chave == "tests_page":
@@ -198,12 +219,13 @@ class FactoryController(QObject):
         return {"projetos": linhas} if linhas else {}
 
     def _dados_queue(self) -> dict:
+        jobs = self.ctx.fila.listar()
         linhas = [
             [j.get("priority"), j.get("project_id"), j.get("phase"), j.get("status"),
              j.get("attempts"), j.get("worker") or "—", j.get("updated_at")]
-            for j in self.ctx.fila.listar()
+            for j in jobs
         ]
-        return {"jobs": linhas} if linhas else {}
+        return {"jobs": linhas, "ids": [j["id"] for j in jobs]} if linhas else {}
 
     def _dados_repositories(self) -> dict:
         linhas = [
@@ -345,10 +367,18 @@ class FactoryController(QObject):
         self._executar(executar, concluido)
 
     def _iniciar_job(self, job_id: str) -> None:
+        fila = self.ctx.fila
+        iniciar = getattr(fila, "iniciar", None)
+
+        def executar():
+            if callable(iniciar):
+                return iniciar(job_id, worker="gui")
+            return fila.claim(worker="gui")
+
         self._executar(
-            lambda: self.ctx.fila.claim(worker="gui"),
+            executar,
             lambda job: self.janela.statusBar().showMessage(
-                f"Job reivindicado: {job.get('id') if job else 'nenhum disponível'}"),
+                f"Job iniciado: {job.get('id') if job else 'indisponível (já ativo ou inexistente)'}"),
         )
 
     def _cancelar_job(self, job_id: str) -> None:
@@ -362,27 +392,130 @@ class FactoryController(QObject):
             lambda _ok: self.janela.recarregar(),
         )
 
-    def copiar_prompt(self, _id: str = "") -> None:
-        projetos = self.ctx.projetos.listar()
-        if not projetos:
-            self.janela.statusBar().showMessage("Crie um projeto antes de compor o prompt")
+    def _pausar_job(self, job_id: str) -> None:
+        self._executar(
+            lambda: self.ctx.fila.solicitar_pausa(job_id),
+            lambda ok: self.janela.statusBar().showMessage(
+                "Pausa solicitada" if ok else "Job não estava ativo"),
+        )
+
+    def _reordenar_jobs(self, ids: list) -> None:
+        self._executar(
+            lambda: self.ctx.fila.reordenar(list(ids)),
+            lambda total: self.janela.statusBar().showMessage(
+                f"{total} jobs reordenados"),
+        )
+
+    def _build_existe(self, build_id: str) -> bool:
+        return self.ctx.db.get("builds", str(build_id)) is not None
+
+    def _validar_build(self, build_id: str) -> None:
+        if not self._build_existe(build_id):
+            self.janela.statusBar().showMessage(f"Build {build_id} inexistente")
             return
         self._executar(
-            lambda: self.ctx.prompts.compor(projetos[0]["id"], 1),
-            lambda texto: QGuiApplication.clipboard().setText(str(texto)),
+            lambda: self.ctx.db.get("builds", build_id),
+            lambda build: self.janela.statusBar().showMessage(
+                f"Build {build.get('id')} registrada: {build.get('status')}"),
         )
+
+    def _instalar_build(self, build_id: str) -> None:
+        if not self._build_existe(build_id):
+            self.janela.statusBar().showMessage(f"Build {build_id} inexistente")
+            return
+        if QMessageBox.question(
+                self.janela, "Instalação experimental",
+                f"Instalar experimentalmente a build {build_id}?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
+        ) != QMessageBox.StandardButton.Yes:
+            return
+
+        def executar() -> dict:
+            return self.ctx.plugins.instalar_experimental(build_id)
+
+        def concluido(resultado: dict) -> None:
+            mensagem = ("Instalação experimental concluída" if resultado.get("sucesso")
+                        else "Falha: " + "; ".join(resultado.get("motivos") or []))
+            self.janela.statusBar().showMessage(mensagem)
+
+        self._executar(executar, concluido)
+
+    def _exportar_build(self, build_id: str) -> None:
+        if not self._build_existe(build_id):
+            self.janela.statusBar().showMessage(f"Build {build_id} inexistente")
+            return
+        self.janela.statusBar().showMessage(
+            f"Exportação da build {build_id} requer destino; use o comando de build.")
+
+    def _publicar_bloqueado(self, build_id: str) -> None:
+        self.janela.statusBar().showMessage(
+            f"Publicação de {build_id} exige aprovação humana explícita")
+
+    def _restaurar_versao(self, version_id: str) -> None:
+        self._executar(
+            lambda: self.ctx.versoes.restaurar_em_staging(version_id),
+            lambda caminho: self.janela.statusBar().showMessage(
+                f"Restaurado em staging: {caminho}"),
+        )
+
+    def _enfileirar_build(self, project_id: str) -> None:
+        self._executar(
+            lambda: self.ctx.fila.enfileirar(project_id, 19),
+            lambda job: self.janela.statusBar().showMessage(
+                f"Build enfileirada: {job.get('id')}"),
+        )
+
+    def _instalar_ultimo_build(self, project_id: str) -> None:
+        def consultar():
+            return self.ctx.db.query(
+                "SELECT id FROM builds WHERE plugin_id = ? ORDER BY created_at DESC LIMIT 1",
+                (project_id,))
+
+        def escolher(builds) -> None:
+            if builds:
+                self._instalar_build(builds[0]["id"])
+            else:
+                self.janela.statusBar().showMessage(
+                    "Nenhuma build disponível para este projeto")
+
+        self._executar(consultar, escolher)
+
+    def copiar_prompt(self, _id: str = "") -> None:
+        ctx = self.ctx
+
+        def preparar():
+            projetos = ctx.projetos.listar()
+            if not projetos:
+                return None
+            return ctx.prompts.compor(projetos[0]["id"], 1)
+
+        def entregar(texto) -> None:
+            if texto is None:
+                self.janela.statusBar().showMessage(
+                    "Crie um projeto antes de compor o prompt")
+            else:
+                QGuiApplication.clipboard().setText(str(texto))
+
+        self._executar(preparar, entregar)
 
     def abrir_opencode(self) -> None:
         ctx = self.ctx
-        projetos = ctx.projetos.listar()
-        workspace = ctx.projetos.workspace(projetos[0]["id"]) if projetos \
-            else ctx.settings.workspaces_dir
-        argv = ctx.opencode.argv(workspace)
-        if QProcess_start(argv):
-            ctx.logger.info("OpenCode iniciado no workspace %s", workspace)
-            self.janela.statusBar().showMessage("OpenCode iniciado")
-        else:
-            self.janela.statusBar().showMessage("Falha ao iniciar o OpenCode")
+
+        def preparar():
+            projetos = ctx.projetos.listar()
+            workspace = ctx.projetos.workspace(projetos[0]["id"]) if projetos \
+                else ctx.settings.workspaces_dir
+            return workspace, ctx.opencode.argv(workspace)
+
+        def iniciar(resultado) -> None:
+            workspace, argv = resultado
+            if QProcess_start(argv):
+                ctx.logger.info("OpenCode iniciado no workspace %s", workspace)
+                self.janela.statusBar().showMessage("OpenCode iniciado")
+            else:
+                self.janela.statusBar().showMessage("Falha ao iniciar o OpenCode")
+
+        self._executar(preparar, iniciar)
 
     def abrir_pasta(self, caminho: str) -> None:
         alvo = Path(caminho or self.ctx.settings.workspaces_dir)

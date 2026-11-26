@@ -58,6 +58,18 @@ Correção real registrada: a primeira versão do controlador usava `QObject + Q
 violation`. Substituído por `threading.Thread` com sinais Qt (entrega queued), estável nos
 testes. Nenhum erro foi escondido; a falha foi reproduzida e corrigida antes de marcar verde.
 
+## Revisão final (2026-11-26T02:00:00Z)
+
+```
+RED  (6 testes): C1 ok/motivos ausentes, C1 integração PluginManager, C2 abrir_opencode,
+                  I1 ids da fila, I2 iniciar job, I3 ações builds/catálogo -> 6 falhas esperadas
+GREEN (6 testes): corrigidos deployment.py, controller.py, queue_engine.py, ui/pages/queue.py
+python -m pytest -o addopts='' -q --tb=no -> 182 passed in 53.93s
+```
+
+Achados da revisão (todos com evidência em arquivo:linha) foram corrigidos; nenhum foi
+escondido. Ver `state/DECISIONS.md` e `state/KNOWN_ISSUES.md`.
+
 ## Fase 02 e seguintes
 
 (registrar aqui; sempre com comando, saída sanitizada e código de retorno)

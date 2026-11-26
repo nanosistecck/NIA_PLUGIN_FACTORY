@@ -125,6 +125,34 @@ class QueueEngine:
                 return dict(conn.execute("SELECT * FROM jobs WHERE id = ?",
                                          (linha["id"],)).fetchone())
 
+    def iniciar(self, job_id: str, worker: str) -> dict[str, Any] | None:
+        """Inicia um job específico, respeitando um ativo por workspace."""
+        identificador = _id_ou_erro(job_id)
+        identidade = _worker_ou_erro(worker)
+        with _TRAVA:
+            with self.db.transaction() as conn:
+                conn.execute("BEGIN IMMEDIATE")
+                linha = conn.execute(
+                    "SELECT * FROM jobs WHERE id = ? AND status = 'pending'",
+                    (identificador,)).fetchone()
+                if linha is None:
+                    return None
+                ocupado = conn.execute(
+                    "SELECT 1 FROM jobs WHERE project_id = ? "
+                    "AND status IN ('running','paused')",
+                    (linha["project_id"],)).fetchone()
+                if ocupado is not None:
+                    return None
+                alterado = conn.execute(
+                    "UPDATE jobs SET status = 'running', worker = ?, lease_until = ?, "
+                    "attempts = attempts + 1, updated_at = ? "
+                    "WHERE id = ? AND status = 'pending'",
+                    (identidade, _expiracao(), _agora(), identificador))
+                if alterado.rowcount == 0:
+                    return None
+                return dict(conn.execute(
+                    "SELECT * FROM jobs WHERE id = ?", (identificador,)).fetchone())
+
     def heartbeat(self, job_id: str, worker: str) -> bool:
         identificador = _id_ou_erro(job_id)
         identidade = _worker_ou_erro(worker)
@@ -173,6 +201,23 @@ class QueueEngine:
                     "detalhes) VALUES (?, ?, 'erro', 'falhou', 0, ?)",
                     (f"step_{identificador}_erro", identificador, seguro))
             return True
+
+    def reordenar(self, ids: list[str]) -> int:
+        """Reordena jobs pendentes; o primeiro da lista recebe maior prioridade."""
+        if not isinstance(ids, (list, tuple)):
+            raise ValueError("ids inválidos")
+        validados = [_id_ou_erro(str(item)) for item in ids]
+        if len(set(validados)) != len(validados):
+            raise ValueError("ids duplicados")
+        total = len(validados)
+        with _TRAVA:
+            with self.db.transaction() as conn:
+                for indice, identificador in enumerate(validados):
+                    conn.execute(
+                        "UPDATE jobs SET priority = ?, updated_at = ? "
+                        "WHERE id = ? AND status = 'pending'",
+                        (total - indice, _agora(), identificador))
+        return total
 
     def cancelar(self, job_id: str) -> bool:
         return self._transicionar(job_id, "cancelado", terminais=True)

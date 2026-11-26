@@ -3,12 +3,12 @@
 Data UTC: 2026-11-26T01:40:00Z
 Responsável: agente de implementação (sessão atual).
 Fase: integração concluída; aplicação executável; **não homologada**.
-Revisão Git da Factory após o commit de integração: `0e55f8e59ee59f5b5cf1b1f6a79619d8181be831` (árvore limpa; sem remote/push).
+Revisão Git da Factory antes das correções da revisão final: `0c5b8d8511a04c4d3925173a61b2666a1dec6be5` (sem remote/push).
 Baseline da NIA pai: `29ed677dfe97d968a39fa0371e4cda3d0f2c8498` (somente leitura; alterações locais pré-existentes preservadas).
 
 ## Evidência
 
-- `python -m pytest -q` → **177 passed**.
+- `python -m pytest -o addopts='' -q --tb=no` → **182 passed** (após revisão final).
 - `python app/main.py --diagnose` → exit 0; NIA detectada; fingerprint `9eba9fa6…a090`.
 - `powershell -File scripts/diagnose.ps1` → exit 0.
 - Smoke offscreen com projeto/job reais → KPI `1`, 1 linha, `screenshots/verify_controller.png`.

@@ -35,11 +35,11 @@ real do ambiente ou por exigência de aprovação. Nenhum item é marcado [OK] s
 - [P] 29 Detecção de upstream e preparação em staging testadas com adaptadores; fetch periódico real não executado.
 - [P] 30 Matriz e enfileiramento de reparo testados; falha real mantendo versão ativa não exercitada em ambiente de produção.
 - [P] 31 CPU/RAM/startup não medidos: sem `psutil`, o coletor devolve `None` com motivo. Nenhum número inventado.
-- [P] 32 Suíte completa executada (`177 passed`) e fluxo com projeto/job reais verificado por captura; homologação com plugin `.niateck` real e SDK em produção não realizada.
+- [P] 32 Suíte completa executada (`182 passed`) e fluxo com projeto/job reais verificado por captura; homologação com plugin `.niateck` real e SDK em produção não realizada.
 
 ## Resultado consolidado
 
-- Suíte: `python -m pytest -q` → **177 passed** (executada nesta sessão).
+- Suíte: `python -m pytest -o addopts='' -q --tb=no` → **182 passed** (após correções da revisão final).
 - Diagnóstico: `scripts/diagnose.ps1` → exit 0, NIA detectada, fingerprint estável.
 - Interface: capturas em `screenshots/` (dark/light, 1440x900/960x600) e `verify_controller.png` com dados reais de projeto/job.
 - **Não homologada**: restam itens [P] e o bloqueio [B] 12. Não há falsa conclusão.

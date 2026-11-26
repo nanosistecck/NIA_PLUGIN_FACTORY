@@ -243,8 +243,9 @@ class Deployment:
             "acao": "install_experimental", "alvo": deploy_id,
             "detalhes": redact(f"{identificador} {versao} {smoke['hash']}"),
         })
-        return {"id": deploy_id, "estado": "experimental", "plugin_id": identificador,
-                "versao": versao, "destino": str(destino), "smoke": smoke}
+        return {"ok": True, "motivos": [], "id": deploy_id, "estado": "experimental",
+                "plugin_id": identificador, "versao": versao, "destino": str(destino),
+                "smoke": smoke}
 
     # ---------- rollback ----------
 

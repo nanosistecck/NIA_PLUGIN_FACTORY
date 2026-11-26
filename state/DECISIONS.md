@@ -23,6 +23,17 @@ Formato: `Ruling: <decisão> — <motivo> — <custo se errado>`.
   porque não há TUI real automatizada, plugin `.niateck` real nem medição de CPU/RAM — custo:
   entrega incompleta, porém sem falsa conclusão.
 
+## 2026-11-26T02:00:00Z — revisão final
+
+- Ruling: corrigir o contrato de `Deployment.instalar_experimental` adicionando `ok`/`motivos`
+  em vez de enfraquecer a checagem do `PluginManager`, porque o rollback apagava dados reais
+  do banco — custo: nenhum, é o contrato já esperado pelo consumidor.
+- Ruling: mover `argv()`/`capabilities()` do OpenCode para a thread de trabalho e tratar
+  `SecurityError`, porque um clique podia abortar o app ou congelar a GUI por 60s — custo:
+  abertura assíncrona (feedback imediato via status bar).
+- Ruling: propagar IDs reais de jobs na tabela da fila para cancelar/pausar/reordenar/iniciar
+  o job selecionado — custo: um campo paralelo `ids` na página, sem alterar colunas visíveis.
+
 ## Próximas decisões
 
 Registrar aqui toda decisão técnica tomada durante as fases 02–32.

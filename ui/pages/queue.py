@@ -38,6 +38,7 @@ class QueuePage(BasePage):
         self.legenda.setProperty("class", "meta")
         self.layout().insertWidget(2, self.legenda)
 
+        self._ids: list[str] = []
         self.tabela.selecao_mudou.connect(self._ao_selecionar)
         self.b_iniciar.clicked.connect(lambda: self._emitir(self.iniciar_solicitado))
         self.b_cancelar.clicked.connect(lambda: self._emitir(self.cancelar_solicitado))
@@ -51,17 +52,28 @@ class QueuePage(BasePage):
         ):
             self.acao_bloqueada(botao, motivo)
 
+    def apresentar(self, dados) -> None:
+        """Recebe também os IDs reais dos jobs, alinhados às linhas da tabela."""
+        if isinstance(dados, dict):
+            self._ids = list(dados.get("ids") or [])
+        super().apresentar(dados)
+
+    def _id_da_linha(self, linha: int) -> str:
+        if 0 <= linha < len(self._ids):
+            return self._ids[linha]
+        item = self.tabela.item(linha, 1)
+        return item.text() if item else ""
+
     def _emitir(self, sinal) -> None:
         linha = self.tabela.linha_atual()
         if linha < 0:
             return
-        item = self.tabela.item(linha, 1)
-        sinal.emit(item.text() if item else "")
+        sinal.emit(self._id_da_linha(linha))
 
     def _reordenar(self) -> None:
-        pendentes = [self.tabela.item(i, 1).text()
+        pendentes = [self._id_da_linha(i)
                      for i in range(self.tabela.rowCount())
-                     if not self.tabela.isRowHidden(i) and self.tabela.item(i, 1)]
+                     if not self.tabela.isRowHidden(i) and self._id_da_linha(i)]
         self.reordenar_solicitado.emit(pendentes)
 
     def _ao_selecionar(self, linha: int) -> None:

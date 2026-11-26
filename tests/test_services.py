@@ -449,11 +449,31 @@ def test_instalar_experimental_valida_smoke_e_respeita_nia(ctx, build_valida):
     resultado = dep.instalar_experimental(preparado["id"])
 
     assert resultado["estado"] == "experimental"
+    assert resultado["ok"] is True
+    assert resultado["motivos"] == []
     assert db.get("deployments", preparado["id"])["estado"] == "experimental"
     destino = Path(resultado["destino"])
     assert destino.is_relative_to(settings.builds_dir.resolve())
     assert (destino / "pacote.niateck").is_file()
     assert list(nia_fake.raiz.iterdir()) == []
+
+
+def test_plugin_manager_com_deployment_real_nao_faz_rollback(ctx, build_valida):
+    from core.plugin_manager import PluginManager
+    from services.deployment import Deployment
+
+    settings, db = ctx
+    nia_fake = FakeNia(settings.root.parent / "nia_falsa")
+    nia_fake.raiz.mkdir(parents=True, exist_ok=True)
+    dep = Deployment(db, settings, nia=nia_fake)
+    manager = PluginManager(db, settings, nia_fake, dep)
+
+    antes = len(db.query("SELECT id FROM jobs"))
+    resultado = manager.instalar_experimental("build_teste")
+    assert resultado["sucesso"] is True
+    assert db.get("builds", "build_teste")["status"] == "instalado"
+    assert len(db.query("SELECT id FROM jobs")) == antes
+    assert nia_fake.raiz.exists()
 
 
 def test_smoke_test_falha_com_hash_e_faz_rollback(ctx, build_valida):
