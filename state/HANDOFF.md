@@ -3,7 +3,7 @@
 Data UTC: 2026-11-26T01:40:00Z
 Responsável: agente de implementação (sessão atual).
 Fase: integração concluída; aplicação executável; **não homologada**.
-Revisão Git da Factory antes do commit de integração: `e3197ef9be13a1049b24142469478a6a2078058d`.
+Revisão Git da Factory após o commit de integração: `0e55f8e59ee59f5b5cf1b1f6a79619d8181be831` (árvore limpa; sem remote/push).
 Baseline da NIA pai: `29ed677dfe97d968a39fa0371e4cda3d0f2c8498` (somente leitura; alterações locais pré-existentes preservadas).
 
 ## Evidência
