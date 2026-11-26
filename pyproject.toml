@@ -1,0 +1,31 @@
+[project]
+name = "nia-plugin-factory"
+version = "0.1.0"
+description = "Factory independente de plugins .niateck para a NIA"
+requires-python = ">=3.11"
+dependencies = [
+    "PyQt6>=6.6",
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-qt>=4"]
+
+[project.scripts]
+nia-plugin-factory = "app.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*", "core*", "services*", "integrations*", "ui*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

@@ -11,6 +11,18 @@ Formato: `Ruling: <decisão> — <motivo> — <custo se errado>`.
 - Ruling: adaptar `executing-plans` ao protocolo próprio do projeto (checkpoint em `state/` em vez do workspace `.superpowers/sdd`), porque o plano é `MASTER_PLAN.md` + `prompts/NN.md`, não um plano superpowers com briefs — custo: menos automação, mas compatível com a retomada exigida pelo PROTOCOL.md.
 - Ruling: aplicar TDD (teste falha primeiro) por unidade; quando a unidade for puramente documental/config, registrar evidência de comando em vez de teste — custo: documentação não terá teste automatizado, mas terá validação por leitura/comando.
 
+## 2026-11-26T01:35:00Z — integração
+
+- Ruling: implementar `app/controller.py` como ponte sinais->domínio, porque as páginas
+  emitiam `carregar_solicitado` sem consumidor, deixando a GUI sem dados reais — custo:
+  uma camada adicional a manter, mas sem I/O na thread da GUI.
+- Ruling: usar `threading.Thread` + sinais Qt em vez de `QObject + QRunnable`/`QThreadPool`,
+  porque a combinação provocou access violation no Windows/PyQt6/Python 3.15 observada em
+  execução real — custo: não há pool reutilizável, mas estabilidade e desligamento simples.
+- Ruling: marcar a aplicação como **não homologada** em `ACCEPTANCE.md` com itens [P]/[B],
+  porque não há TUI real automatizada, plugin `.niateck` real nem medição de CPU/RAM — custo:
+  entrega incompleta, porém sem falsa conclusão.
+
 ## Próximas decisões
 
-Registrar aqui toda decisão técnicatomada durante as fases 02–32.
+Registrar aqui toda decisão técnica tomada durante as fases 02–32.

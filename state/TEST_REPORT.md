@@ -26,6 +26,38 @@ git -C .. rev-parse HEAD -> 29ed677dfe97d968a39fa0371e4cda3d0f2c8498
 Resultado: **auditado** (inventário com versões, caminhos, comandos suportados e lacunas). Nenhuma alteração na NIA pai.
 Não é homologação: é baseline.
 
+## Fundação (2026-11-26T00:20:00Z)
+
+```
+python -m pytest tests/test_foundation.py -q  ->  ................... [100%] (19 passed), exit 0
+python -m pytest tests/test_app.py -q         ->  ...... [100%] (6 passed), exit 0
+```
+
+Observação: o primeiro run de `tests/test_foundation.py` falhou corretamente com
+`ModuleNotFoundError: No module named 'core.models'` (RED); após correção de um teste
+incompatível com Windows (`os.islink` não existe — use `os.path.islink`) e de defaults de
+timestamp no SQLite, a suíte ficou verde (GREEN).
+
+## Unidades paralelas e integração (2026-11-26T01:35:00Z)
+
+```
+test_core_domain.py   -> 47 passed   (TDD RED: ModuleNotFoundError -> GREEN)
+test_core_lifecycle.py-> 22 passed   (TDD RED: 22 failed -> GREEN)
+test_integrations.py  -> 26 passed   (TDD RED: ModuleNotFoundError -> GREEN)
+test_services.py      -> 27 passed   (TDD RED: 27 failed -> GREEN)
+test_ui.py            -> 27 passed   (TDD RED: 27 failed -> GREEN)
+test_controller.py    -> 3 passed
+python -m pytest -q   -> 177 passed  (suíte completa, executada após integração)
+python app/main.py --diagnose -> exit 0; JSON com NIA disponível e fingerprint SHA-256
+powershell -File scripts/diagnose.ps1 > diagnostics.json -> exit 0; arquivo removido depois
+smoke offscreen (ctx real + projeto/job) -> KPI "1", 1 linha, screenshots/verify_controller.png (42505 bytes)
+```
+
+Correção real registrada: a primeira versão do controlador usava `QObject + QRunnable` com
+`QThreadPool`; no Windows/PyQt6/Python 3.15 isso provocou `Windows fatal exception: access
+violation`. Substituído por `threading.Thread` com sinais Qt (entrega queued), estável nos
+testes. Nenhum erro foi escondido; a falha foi reproduzida e corrigida antes de marcar verde.
+
 ## Fase 02 e seguintes
 
 (registrar aqui; sempre com comando, saída sanitizada e código de retorno)

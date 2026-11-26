@@ -1,25 +1,27 @@
 {
   "schema_version": 1,
-  "phase": 1,
-  "unit": "audit",
-  "status": "passed",
-  "revision": "parent:29ed677dfe97d968a39fa0371e4cda3d0f2c8498",
+  "phase": 32,
+  "unit": "integration_and_verification",
+  "status": "partial",
+  "revision": "e3197ef9be13a1049b24142469478a6a2078058d",
   "files": [
-    "state/INVENTORY.md",
-    "state/DECISIONS.md",
-    "state/CHANGELOG.md",
-    "state/TEST_REPORT.md",
-    "state/PROGRESS.md",
-    "state/HANDOFF.md"
+    "app/controller.py",
+    "app/main.py",
+    "scripts/run.ps1",
+    "scripts/diagnose.ps1",
+    ".gitignore",
+    "ACCEPTANCE.md",
+    "tests/test_controller.py",
+    "screenshots/verify_controller.png",
+    "screenshots/verify_integration_dark.png",
+    "screenshots/verify_integration_light.png"
   ],
   "evidence": [
-    "python --version -> 3.15.2",
-    "git --version -> 2.56.0.windows.4",
-    "uv --version -> 0.13.9",
-    "opencode --version -> v2.3.2; --help inspecionado",
-    "PyQt6 6.12.0 / Qt 6.12.0 / pydantic 2.14.2 / pytest 9.2.0; pytest-qt ausente",
-    "core/niateck.py e core/gestor_plugins.py lidos (contrato real .niateck)",
-    "git check-ignore -> NIA_PLUGIN_FACTORY/ ignorado pelo pai; nenhum arquivo rastreado no pai"
+    "python -m pytest -q -> 177 passed",
+    "python app/main.py --diagnose -> exit 0; NIA detectada, fingerprint 9eba9fa6...a090",
+    "scripts/diagnose.ps1 -> exit 0",
+    "smoke offscreen com projeto/job reais -> KPI 1, 1 linha na tabela, captura verify_controller.png",
+    "ACCEPTANCE.md: itens [OK]/[P]/[B] com honestidade; nao homologada"
   ],
-  "next_action": "Fase 02: criar Git independente na Factory (sem remote) e confirmar exclusão no Git pai."
+  "next_action": "Commit das unidades integradas; validar itens [P]/[B] com autorizacao/hardware; nao declarar homologacao sem SDK real."
 }

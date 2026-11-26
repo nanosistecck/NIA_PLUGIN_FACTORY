@@ -8,6 +8,8 @@ __pycache__/
 /logs/
 /database/
 /config/local*
+/config/ui.ini
+/config/factory.lock
 .env*
 *.key
 *.pem

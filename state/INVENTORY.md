@@ -47,7 +47,15 @@ Decisão: a Factory abrirá a TUI oficial com `opencode [diretório] [--session 
 3. Nenhum `.niateck` de produção foi encontrado na raiz; akan usar fixture explícito apenas para testes, nunca para homologação real (fase 32).
 4. A NIA possui alterações locais não commitadas: baseline é o estado atual, somente leitura.
 
+## Atualização (integração real — unidade B)
+
+- `opencode --version` executado pelo adaptador → `opencode v2.3.2`.
+- `capabilities()` confirmou no help real: `--session/-s`, `--continue/-c`, `--prompt`, subcomando `session`, argumento `directory`.
+- `argv()` gerado → `('opencode', '<workspace>', '--prompt', 'Olá')`.
+- `NiaAdapter`: `disponivel=True`, fingerprint combinado SHA-256 `9eba9fa6…a090`; constantes reais extraídas por AST: `API`, `VERSAO`, `METODOS`, `LIMITE_BYTES/ARQUIVOS/EXPANSAO`, `TIPOS_ESQUEMA`. Nenhum import/exec da NIA.
+- `GitHubAdapter.disponivel()` → `False` (`gh` não encontrado; nada instalado).
+
 ## Evidências
 
-- Comandos e saídas registrados em `state/TEST_REPORT.md` (seção Fase 01).
-- Próxima ação: fase 02 — Git independente na Factory.
+- Comandos e saídas registrados em `state/TEST_REPORT.md`.
+- Próxima ação: integrar unidades D e C, executar diagnose e capturas de UI.

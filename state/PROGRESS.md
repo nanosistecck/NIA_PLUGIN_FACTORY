@@ -1,4 +1,14 @@
 # PROGRESS
-Estado inicial: implementação não iniciada.
-Registrar data UTC, fase, revisão, evidência, responsável e próxima ação.
-Nenhuma execução registrada.
+
+Registro recoverable da execução. Cada linha: data UTC, fase, evidência, próxima ação.
+
+- 2026-11-26T00:01:21Z — Fase 01 **passed**: auditoria real (Python 3.15.2, Git 2.56, uv 0.13.9, OpenCode v2.3.2, PyQt6 6.12, Pydantic 2.14, pytest 9.2; pytest-qt e Codex ausentes). SDK real `.niateck` localizado em `core/niateck.py` e `core/gestor_plugins.py` da NIA. Inventário em `state/INVENTORY.md`.
+- 2026-11-26T00:10:00Z — Fase 02 **passed**: `git init -b main` na Factory; config local de autor; commit inicial `e3197ef`; nenhum remote; confirmado `git check-ignore` no pai e zero arquivos rastreados no pai.
+- 2026-11-26T00:20:00Z — Fundação **passed**: `core/models.py`, `core/security.py`, `services/database.py`, `services/checkpoints.py`, `app/config.py`, `app/logging_setup.py`, `app/lifecycle.py`, `app/bootstrap.py`, `app/main.py`, `pyproject.toml`, scripts Windows e docs iniciais. `tests/test_foundation.py` (19) e `tests/test_app.py` (6) executados com sucesso.
+- 2026-11-26T00:35:00Z — Unidade A1 **passed** (domínio): `core/paths.py`, `core/project_manager.py`, `core/repository_manager.py`, `core/queue_engine.py`, `tests/test_core_domain.py`. `python -m pytest tests/test_core_domain.py -o addopts="" -q` → `47 passed`. Cobertura: projetos, locks, URL/caminhos, fila com leases e concorrência. Limitação `modo` não persistido em `KNOWN_ISSUES.md`.
+- 2026-11-26T00:45:00Z — Unidade A2 **passed** (ciclo de vida): `core/prompt_engine.py`, `core/progress_engine.py`, `core/build_engine.py`, `core/compatibility_engine.py`, `core/update_engine.py`, `core/version_engine.py`, `core/plugin_manager.py`, `tests/test_core_lifecycle.py`. TDD RED `22 failed` → GREEN `22 passed`; suíte completa naquele momento `174 passed`.
+- 2026-11-26T00:55:00Z — Unidade B **passed** (integrações): `integrations/process.py`, `git.py`, `opencode.py`, `nia.py`, `github.py`, `tests/test_integrations.py`. TDD RED `ModuleNotFoundError` → GREEN `26 passed`; suíte `174 passed`. Validação real: `opencode v2.3.2`, flags `--session/--continue/--prompt` confirmadas no help, `NiaAdapter` com fingerprint real, `gh` ausente.
+- 2026-11-26T01:05:00Z — Unidade D **passed** (serviços): `services/validation.py`, `monitoring.py`, `deployment.py`, `recovery.py`, `tests/test_services.py`. TDD RED `27 failed` → GREEN `27 passed`; suíte `174 passed`. Validador espelha o SDK real; aprovação de produção bloqueada; métricas sem psutil devolvem `None` com motivo (sem invenção).
+- 2026-11-26T01:20:00Z — Unidade C **passed** (UI PyQt6): temas dark/light com paletas exatas, widgets, MainWindow, 13 páginas, 27 testes; capturas em `screenshots/`.
+- 2026-11-26T01:35:00Z — Integração **partial**: `app/controller.py` conecta sinais das páginas ao `ctx`, carrega dados reais em threads e corrige a ausência de ponte GUI->domínio. `tests/test_controller.py` → 3 passed. Suíte completa → **177 passed**. `python app/main.py --diagnose` e `scripts/diagnose.ps1` → exit 0. Smoke offscreen com projeto/job reais → KPI 1 e 1 linha. `ACCEPTANCE.md` atualizado com status honesto; aplicação **não homologada**.
+- Próxima ação: commit integrado; validar itens [P]/[B] com autorização/hardware; não declarar homologação sem plugin `.niateck` real.
