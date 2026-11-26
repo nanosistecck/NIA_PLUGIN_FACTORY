@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "phase": 1,
+  "unit": "audit",
+  "status": "passed",
+  "revision": "parent:29ed677dfe97d968a39fa0371e4cda3d0f2c8498",
+  "files": [
+    "state/INVENTORY.md",
+    "state/DECISIONS.md",
+    "state/CHANGELOG.md",
+    "state/TEST_REPORT.md",
+    "state/PROGRESS.md",
+    "state/HANDOFF.md"
+  ],
+  "evidence": [
+    "python --version -> 3.15.2",
+    "git --version -> 2.56.0.windows.4",
+    "uv --version -> 0.13.9",
+    "opencode --version -> v2.3.2; --help inspecionado",
+    "PyQt6 6.12.0 / Qt 6.12.0 / pydantic 2.14.2 / pytest 9.2.0; pytest-qt ausente",
+    "core/niateck.py e core/gestor_plugins.py lidos (contrato real .niateck)",
+    "git check-ignore -> NIA_PLUGIN_FACTORY/ ignorado pelo pai; nenhum arquivo rastreado no pai"
+  ],
+  "next_action": "Fase 02: criar Git independente na Factory (sem remote) e confirmar exclusão no Git pai."
+}

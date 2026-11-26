@@ -1,0 +1,1 @@
+Leia state/CHECKPOINT.json, HANDOFF.md, KNOWN_ISSUES.md e TEST_REPORT.md. Confira revisão e diffs relevantes, locks e sessão existente. Retome a unidade pendente do prompt indicado; não repita fases aprovadas salvo regressão comprovada. Registre divergências e continue conforme PROTOCOL.md.

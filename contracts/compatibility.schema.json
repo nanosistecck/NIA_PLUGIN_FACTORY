@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "compatibility",
+  "type": "object",
+  "properties": {
+    "plugin_id": {
+      "type": "string"
+    },
+    "plugin_revision": {
+      "type": "string"
+    },
+    "sdk_fingerprint": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "schema_version": {
+      "const": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "plugin_id",
+    "plugin_revision",
+    "sdk_fingerprint",
+    "environment",
+    "status",
+    "evidence"
+  ],
+  "additionalProperties": true
+}

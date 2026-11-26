@@ -1,0 +1,2 @@
+# Identidade
+Glassmorphism moderado, sem blur permanente. Segoe UI Variable/Segoe UI, código Cascadia Mono/Consolas. Títulos 24/18 px, texto 14, metadados 12. Grid 4 px, margens 24, cards raio 12, botões raio 8 altura 36–40, ícones 18–20, transições 120–180ms opcionais. Cores em COLORS.json; verificar contraste WCAG AA, foco visível, status com texto e ícone. Dark padrão, Light alternativo. Usar unidades lógicas Qt.

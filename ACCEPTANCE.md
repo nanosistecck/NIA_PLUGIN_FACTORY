@@ -1,0 +1,33 @@
+# Homologação
+- [ ] 01 Inventário com versões, caminhos, comandos suportados e lacunas; baseline sem alterar NIA.
+- [ ] 02 git check-ignore e git status em ambos; nenhum dado privado rastreado.
+- [ ] 03 Teste caminhos com espaços, ferramenta ausente e instalação repetida.
+- [ ] 04 Validar exemplos e rejeitar versões inválidas.
+- [ ] 05 Migração, rollback, concorrência e recuperação de banco.
+- [ ] 06 Testes traversal, reparse, URL perigosa, segredo e falha fechada.
+- [ ] 07 Clone fixture local autorizada, falha de rede, revisão imutável.
+- [ ] 08 Dois projetos mesma origem sem conflito; recuperação de lock.
+- [ ] 09 Fixture com funções suportadas e não suportadas, nenhuma omissão silenciosa.
+- [ ] 10 Geração idempotente sem sobrescrever alterações.
+- [ ] 11 Snapshot de prompt, conteúdo externo não vira instrução.
+- [ ] 12 Teste Windows real ou bloqueio explícito; sem simulação de teclado.
+- [ ] 13 Retomada, PID reutilizado, sessão ausente e troca de agente.
+- [ ] 14 Reinício, corrida de jobs, cancelamento sem perder estado.
+- [ ] 15 Arquivo parcial, duplicado, watcher perdido, progresso obsoleto.
+- [ ] 16 Contrato real ou bloqueio; fixture jamais homologação real.
+- [ ] 17 Conflito de versões, dependência ausente, isolamento não confundido com venv.
+- [ ] 18 Relatórios com comando, saída sanitizada, código de retorno e revisão.
+- [ ] 19 Pacote válido e rejeição de zip slip, duplicatas e zip bomb.
+- [ ] 20 Falha mantém versão anterior; produção exige aprovação.
+- [ ] 21 Reproduzir versão, verificar hash e impedir envio não autorizado.
+- [ ] 22 Testes de contraste, DPI e teclado.
+- [ ] 23 Layout em três larguras, sem dados fictícios em produção.
+- [ ] 24 Fluxo criação, erro, vazio, cancelamento.
+- [ ] 25 Ações refletem capacidade real e estado do processo.
+- [ ] 26 Botões bloqueados quando requisitos faltam.
+- [ ] 27 Persistência e restauração sem perda de dados.
+- [ ] 28 Mudança relevante invalida teste; mudança irrelevante não dispara tudo.
+- [ ] 29 Conflitos geram job, sem pull sobre workspace ativo.
+- [ ] 30 Falha mantém versão ativa; não testado distinto de compatível.
+- [ ] 31 Relatórios reais; testar encerramento e falha de energia simulada.
+- [ ] 32 Testes completos, limitações físicas explícitas, sem falsa conclusão.
