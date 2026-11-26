@@ -117,6 +117,16 @@ Cobertura: upstream via adaptador local sem rede, mudança de dependências, con
 gerando reparo sem trocar a build ativa, importação pela UI com modo persistido, pausa e
 reordenação da fila, e `QProcess_start` com argumento contendo espaço (sem shell).
 
+## Finalização (2026-11-26T04:00:00Z)
+
+```
+python -m pytest -o addopts='' -q --tb=short        -> 209 passed, 0 warnings
+scripts/test.ps1 (venv)                            -> 209 passed, exit 0, 0 warnings/erros
+python scripts/create_plugin.py --nome meu_primeiro_plugin ... -> validacao "ok", pacote gerado
+SDK real (core/niateck.py) no pacote gerado         -> ok True, id meu_primeiro_plugin, versao 1.0.0
+python app/main.py --diagnose                      -> exit 0 (executado anteriormente; sem alteração de contrato)
+```
+
 ## Fase 02 e seguintes
 
 (registrar aqui; sempre com comando, saída sanitizada e código de retorno)

@@ -18,6 +18,8 @@ _PADRAO: dict[str, Any] = {
     "nia_root": None,
     "upstream_urls": [],
     "watcher_debounce": 0.8,
+    # Enquanto a NIA adapta o contrato de plugins, nada é instalado nela.
+    "instalacao_experimental_habilitada": False,
 }
 
 
@@ -38,6 +40,8 @@ class Settings:
         self.opencode_cmd = str(dados["opencode_cmd"])
         self.theme = str(dados["theme"])
         self.watcher_debounce = float(dados["watcher_debounce"])
+        self.instalacao_experimental_habilitada = bool(
+            dados["instalacao_experimental_habilitada"])
         self.upstream_urls = list(dados["upstream_urls"])
         nia = dados.get("nia_root")
         self.nia_root = Path(nia).resolve() if nia else self.root.parent
@@ -64,6 +68,7 @@ class Settings:
             "nia_root": str(self.nia_root),
             "upstream_urls": self.upstream_urls,
             "watcher_debounce": self.watcher_debounce,
+            "instalacao_experimental_habilitada": self.instalacao_experimental_habilitada,
         }
         atomic_write_json(self._arquivo, dados)
 

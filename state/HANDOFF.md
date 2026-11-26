@@ -8,7 +8,9 @@ Baseline da NIA pai: `29ed677dfe97d968a39fa0371e4cda3d0f2c8498` (somente leitura
 
 ## Evidência
 
-- `scripts/test.ps1` no venv → **208 passed, exit 0**; Python global → **208 passed**.
+- `scripts/test.ps1` no venv → **209 passed, exit 0**; Python global → **209 passed**; zero warnings.
+- `python scripts/create_plugin.py --nome X --versao 1.0.0` gera `.niateck` válido; pacote verificado pelo SDK real da NIA (`ok True`).
+- Instalação na NIA bloqueada na UI (`instalacao_experimental_habilitada=false`) até o contrato estabilizar.
 - `python app/main.py --diagnose` → exit 0; NIA detectada; fingerprint `9eba9fa6…a090`.
 - `powershell -File scripts/diagnose.ps1` → exit 0.
 - Smoke offscreen com projeto/job reais → KPI `1`, 1 linha, `screenshots/verify_controller.png`.

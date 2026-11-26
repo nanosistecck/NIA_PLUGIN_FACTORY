@@ -27,6 +27,25 @@ python app\main.py --theme light
 python app\main.py
 ```
 
+## Criar seu primeiro plugin (sem instalar na NIA)
+
+O comando abaixo cria o projeto, a estrutura de trabalho e um pacote `.niateck` válido:
+
+```powershell
+python scripts\create_plugin.py --nome meu_primeiro_plugin --versao 1.0.0 --licenca MIT
+```
+
+Saída real verificada: `projeto`, `workspace`, `pacote` (em `builds/`), `sha256`,
+`validacao: ok` e `instalacao_na_nia: indisponivel (NIA em adaptacao)`.
+O adaptador inicial fica em `workspaces/<projeto>/adaptador.py`; edite-o e rode o comando
+novamente para gerar uma nova versão do pacote (arquivos existentes são preservados).
+
+Para validar o pacote com o SDK real da NIA, sem instalar nada:
+
+```powershell
+python -c "import importlib.util; p='caminho/para/build.niateck'; s=importlib.util.spec_from_file_location('sdk', '../core/niateck.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); print(m.inspecionar(p))"
+```
+
 ## Fluxo recomendado
 
 1. **Visão geral** — KPIs reais do banco local; sem números fictícios em produção.
@@ -38,8 +57,10 @@ python app\main.py
 5. **Fila** — um job ativo por workspace, com prioridade, leases, cancelamento e retomada.
 6. **Builds** — gera `.niateck` determinístico com `manifest.json` + `upstream.json` e valida
    contra as regras reais do `core/niateck.py` da NIA.
-7. **Instalação experimental** — requer backup e smoke test; rollback restaura dados.
-   Instalação em produção e publicação exigem aprovação humana explícita.
+7. **Instalação experimental** — temporariamente bloqueada na interface: a NIA está em
+   adaptação ao contrato de plugins. O pipeline de build/validação funciona normalmente;
+   quando o contrato estiver estável, habilite `instalacao_experimental_habilitada` em
+   `config/settings.json`. Nada é escrito na NIA sem essa habilitação e aprovação explícita.
 8. **Compatibilidade** — fingerprint dos contratos da NIA e dos repositórios; mudanças geram
    jobs de manutenção em vez de substituir versões funcionais.
 

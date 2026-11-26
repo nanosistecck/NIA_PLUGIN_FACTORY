@@ -431,6 +431,10 @@ class FactoryController(QObject):
         if not self._build_existe(build_id):
             self.janela.statusBar().showMessage(f"Build {build_id} inexistente")
             return
+        if not getattr(self.ctx.settings, "instalacao_experimental_habilitada", False):
+            self.janela.statusBar().showMessage(
+                "Instalação indisponível: a NIA está em adaptação ao contrato de plugins")
+            return
         if QMessageBox.question(
                 self.janela, "Instalação experimental",
                 f"Instalar experimentalmente a build {build_id}?",

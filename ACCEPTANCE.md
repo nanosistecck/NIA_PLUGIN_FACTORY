@@ -35,11 +35,12 @@ real do ambiente ou por exigência de aprovação. Nenhum item é marcado [OK] s
 - [P] 29 Detecção de upstream, impacto e preparação em staging validados com adaptador local (`test_upstream_com_adaptador_local_sem_rede`); fetch remoto periódico não executado.
 - [OK] 30 Em fixture: mudança relevante marca plugin incompatível, irrelevante não marca, reparo é enfileirado na fase 30 e a build ativa permanece `validada` (`test_mudanca_de_contrato_gera_reparo_sem_trocar_build`). Produção não exercitada.
 - [P] 31 Medido com psutil em offscreen: startup 0.401s, RSS 82.31MB, CPU repouso 0.0% (dentro das metas). Falta repetir em GUI visível e com workers ativos.
-- [P] 32 Suíte completa (`208 passed`) e fluxo ponta a ponta com fixture `.niateck` validado pelo SDK real e instalado experimentalmente sem tocar a NIA (`test_e2e_fixture.py`); homologação com plugin real em produção não realizada.
+- [P] 32 Suíte completa (`209 passed`) e fluxo ponta a ponta com fixture `.niateck` validado pelo SDK real e instalado experimentalmente sem tocar a NIA (`test_e2e_fixture.py`); homologação com plugin real em produção não realizada (NIA em adaptação).
 
 ## Resultado consolidado
 
-- Suíte: `scripts/test.ps1` no venv → **208 passed, exit 0** (PyQt6 6.12.1); mesma suíte com Python global/PyQt6 6.12.0 → **208 passed**.
+- Suíte: `scripts/test.ps1` no venv → **209 passed, exit 0** (PyQt6 6.12.1); mesma suíte com Python global/PyQt6 6.12.0 → **209 passed**. Nenhum warning/error na saída.
+- Instalação na NIA bloqueada na interface enquanto o contrato está em adaptação (`instalacao_experimental_habilitada=false`); build e validação `.niateck` funcionam normalmente.
 - Diagnóstico: `scripts/diagnose.ps1` → exit 0, NIA detectada, fingerprint estável.
 - Interface: capturas em `screenshots/` (dark/light, 1440x900/960x600) e `verify_controller.png` com dados reais de projeto/job.
 - **Não homologada**: restam itens [P] e o bloqueio [B] 12. Não há falsa conclusão.

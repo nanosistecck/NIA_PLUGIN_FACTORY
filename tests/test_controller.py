@@ -129,6 +129,24 @@ def test_iniciar_job_respeita_selecao(tmp_root, app_qt):
     ctx.desligamento.executar()
 
 
+def test_instalacao_bloqueada_enquanto_nia_adapta(tmp_root, app_qt):
+    ctx = FactoryContext(Settings(tmp_root))
+    assert ctx.settings.instalacao_experimental_habilitada is False
+    projeto = ctx.projetos.criar("Bloqueio", "local", "abc123")
+    build = ctx.builds.construir(
+        projeto["id"], "1.0.0", "MIT", "adaptador.py",
+        {"adaptador.py": b"def executar(): return 1\n"})
+    janela = MainWindow(ctx)
+    controlador = FactoryController(ctx, janela)
+    janela.ir_para("builds")
+    _processar()
+    controlador._instalar_build(build["id"])
+    _processar()
+    assert "adaptação" in janela.statusBar().currentMessage()
+    janela.close()
+    ctx.desligamento.executar()
+
+
 def test_validar_e_exportar_build_com_artefato(tmp_root, app_qt, monkeypatch):
     import app.controller as modulo
 

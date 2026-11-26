@@ -261,7 +261,7 @@ QStatusBar {{ background-color: {t.surface}; border-top: 1px solid {t.border}; c
 
 /* ─── Diversos ─────────────────────────────────────── */
 QToolTip {{ background-color: {t.card}; color: {t.text}; border: 1px solid {t.border}; border-radius: 8px; padding: 6px 8px; font-size: {META}px; }}
-QProgressBar {{ background-color: {t.card}; border: none; border-radius: 4px; height: 4px; text-align: center; font-size: 0px; }}
+QProgressBar {{ background-color: {t.card}; border: none; border-radius: 4px; height: 4px; text-align: center; }}
 QProgressBar::chunk {{ background-color: {t.primary}; border-radius: 4px; }}
 QCheckBox, QRadioButton {{ spacing: 8px; color: {t.text}; }}
 QCheckBox::indicator {{ width: 18px; height: 18px; border: 1px solid {t.border}; border-radius: 4px; background: {t.surface}; }}
