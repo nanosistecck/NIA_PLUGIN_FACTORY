@@ -8,7 +8,7 @@ Baseline da NIA pai: `29ed677dfe97d968a39fa0371e4cda3d0f2c8498` (somente leitura
 
 ## Evidência
 
-- `scripts/test.ps1` no venv → **202 passed, exit 0**; Python global → **202 passed**.
+- `scripts/test.ps1` no venv → **208 passed, exit 0**; Python global → **208 passed**.
 - `python app/main.py --diagnose` → exit 0; NIA detectada; fingerprint `9eba9fa6…a090`.
 - `powershell -File scripts/diagnose.ps1` → exit 0.
 - Smoke offscreen com projeto/job reais → KPI `1`, 1 linha, `screenshots/verify_controller.png`.

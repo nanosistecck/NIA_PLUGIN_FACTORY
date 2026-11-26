@@ -105,6 +105,18 @@ screenshots/factory_1920x1080.png -> 55220 bytes
 Correções: `services/recovery.py` aceita user_version 1 e 2; `MainWindow.closeEvent` força
 `sendPostedEvents(DeferredDelete)` para estabilizar troca de tema em sessões longas.
 
+## Verificações adicionais (2026-11-26T03:30:00Z)
+
+```
+tests/test_continuation.py -> 6 passed
+scripts/test.ps1 (venv)    -> 208 passed, exit 0
+python -m pytest (global)  -> 208 passed
+```
+
+Cobertura: upstream via adaptador local sem rede, mudança de dependências, contrato alterado
+gerando reparo sem trocar a build ativa, importação pela UI com modo persistido, pausa e
+reordenação da fila, e `QProcess_start` com argumento contendo espaço (sem shell).
+
 ## Fase 02 e seguintes
 
 (registrar aqui; sempre com comando, saída sanitizada e código de retorno)

@@ -46,3 +46,10 @@
 - Scripts de verificação: `_smoke_dpi.py`, `_smoke_theme.py`, `measure_performance.py`.
 - Capturas: `screenshots/dpi_*.png`, `factory_1920x1080.png`.
 - Suíte final: **202 passed** (venv e global).
+
+## 2026-11-26T03:30:00Z — verificações adicionais
+
+- Criados `tests/test_continuation.py` e `scripts/_smoke_argv.py`.
+- Validados upstream local/staging, dependências, impacto de contrato com reparo, importação
+  pela UI, pausa/reordenação da fila e argv sem shell.
+- Suíte: **208 passed** (venv e global).
